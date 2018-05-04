@@ -17,24 +17,49 @@ WORK IN PROGRESS.
 
 To build the project, be sure that Zookeeper and kafka 0.10.0.1 is installed with defaults.
 
-> mvn clean package
+    mvn clean package
 
-> zkServer start
+    zkServer start
 
-> kafka-server-start /usr/local/etc/kafka/server.properties
+    kafka-server-start /usr/local/etc/kafka/server.properties
 
-> kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic aironman
+    kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic aironman
 
-> java -jar target/demo-quartz-0.0.1-SNAPSHOT.jar
+    java -jar target/demo-quartz-0.0.1-SNAPSHOT.jar
 
 There is an uploaded container in https://hub.docker.com/r/aironman/demo-quartz/tags/
 
 To run it:
 
-> docker pull aironman/demo-quartz:0.0.1-SNAPSHOT
-> docker run aironman/demo-quartz:0.0.1-SNAPSHOT
+    docker pull aironman/demo-quartz:0.0.1-SNAPSHOT
+    docker run aironman/demo-quartz:0.0.1-SNAPSHOT
 
 Actually you need to run locally Zookeeper and kafka in your local machine, i have to add a prebuilt container as a dependency. 
+
+HINT!
+
+Be sure that your .m2/settings.xml looks like:
+
+  <?xml version="1.0" encoding="UTF-8"?>
+  <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"      xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0                          https://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <localRepository/>
+  <interactiveMode/>
+  <usePluginRegistry/>
+  <offline/>
+  <pluginGroups/>
+  <servers>
+    <server>
+      <id>docker.io</id>
+      <username>mydockerhub_username</username>
+      <password>mydockerhub_password</password>
+    </server>
+  </servers>
+  <mirrors/>
+  <proxies/>
+  <profiles/>
+  <activeProfiles/>
+  </settings>
+
 LINKS
 
 [dockerfile-maven-plugin](https://github.com/spotify/dockerfile-maven)
