@@ -26,3 +26,8 @@ To build the project, be sure that Zookeeper and kafka 0.10.0.1 is installed wit
 > kafka-topics --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic aironman
 
 > java -jar target/demo-quartz-0.0.1-SNAPSHOT.jar
+
+
+LINKS
+
+[dockerfile-maven-plugin](https://github.com/spotify/dockerfile-maven)
