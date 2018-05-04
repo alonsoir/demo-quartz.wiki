@@ -27,7 +27,14 @@ To build the project, be sure that Zookeeper and kafka 0.10.0.1 is installed wit
 
 > java -jar target/demo-quartz-0.0.1-SNAPSHOT.jar
 
+There is an uploaded container in https://hub.docker.com/r/aironman/demo-quartz/tags/
 
+To run it:
+
+> docker pull aironman/demo-quartz:0.0.1-SNAPSHOT
+> docker run aironman/demo-quartz:0.0.1-SNAPSHOT
+
+Actually you need to run locally Zookeeper and kafka in your local machine, i have to add a prebuilt container as a dependency. 
 LINKS
 
 [dockerfile-maven-plugin](https://github.com/spotify/dockerfile-maven)
